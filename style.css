@@ -21,6 +21,25 @@ body {
   }
 }
 
+.info-text {
+    font-style:italic;
+    position: fixed;          /* Fica fixo na tela */
+    top: 20px;                /* Ajuste vertical */
+    left: 50%;               
+    transform: translateX(-50%); /* Centraliza horizontalmente */
+    font-size: 1.2em;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    z-index: 100;            /* Fica acima dos planetas e estrelas */
+    pointer-events: none;     /* Não interfere nos cliques */
+    font-family: Arial, sans-serif;
+    max-width: 300px;
+    
+     transform: scale(calc(1 / var(--zoom, 1)));
+  transform-origin: top left;
+}
+}
 
 
 .container {

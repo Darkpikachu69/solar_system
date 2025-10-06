@@ -39,3 +39,11 @@ function createStars(){
         container.appendChild(star);
     }
 }
+
+function updateZoomFix() {
+    const zoom = window.devicePixelRatio;
+    document.documentElement.style.setProperty('--zoom', zoom);
+}
+
+updateZoomFix();
+window.addEventListener('resize', updateZoomFix);
