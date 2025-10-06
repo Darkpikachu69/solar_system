@@ -1,13 +1,53 @@
-body{
+body {
     margin: 0;
     height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgb(0, 0, 0);
     overflow: hidden;
+    background: radial-gradient(circle at center, #d3d3d8, #000000);
+    animation: galaxy 10s infinite alternate;
 }
 
+@keyframes galaxy {
+  0% {
+    background: radial-gradient(circle at 50% 50%, #331000, #000000);
+  }
+  50% {
+    background: radial-gradient(circle at 40% 60%, #4b2900, #000000);
+  }
+  100% {
+    background: radial-gradient(circle at 60% 40%, #522c01, #000000);
+  }
+}
+
+
+
+.container {
+    font-size: 6px;
+    width: 40em;
+    height: 40em;
+    position: relative;
+}
+
+
+.tooltip {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 5px;
+    border-radius: 5px;
+    visibility: hidden; /* Inicialmente escondido */
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.tooltip.visible {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Estilos dos planetas */
 .container{
     font-size: 6px;
     width: 40em;
@@ -19,6 +59,7 @@ img{
     width: 130%;
 }
 
+
 .sun{
     display: flex;
     align-items: center;
@@ -29,22 +70,42 @@ img{
     width: 10em;
     height: 10em;
     border-radius: 50%;
-    box-shadow: 0 0 3em rgb(255, 128, 0);
+    box-shadow: 0 0 5em rgb(255, 128, 0);
     animation: orbit 50s linear infinite;
-}
-
-
-.star{
-    position: absolute;
-    background-color: white;
-    top: 0.01em;
-    left: 0.01em;
-    width: 0.01em;
-    height: 0.01em;
-    border-radius: 50%;
     z-index: -1;
 }
 
+
+.star {
+    position: absolute;
+    background-color: white;
+    width: 0.1em;
+    height: 0.1em;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: twinkle 3s infinite ease-in-out, drift 6s infinite alternate;
+}
+
+
+@keyframes twinkle {
+    0%, 50% {
+        opacity: 1.0;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.8);
+    }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(10px);
+  }
+}
 
 .mercury, .venus, .earth, .moon, .mars, .jupiter, .saturn, .uranus, .neptune, .pluto{
      position: absolute;
@@ -177,6 +238,7 @@ img{
     right: 0em;
     width: 5em;
     height: 5em;
+    box-shadow: 0 0 5em rgba(255, 255, 255, 0.075);
     background-image:url(planets/planetas/earth.png);
     background-size: cover;
 }
@@ -249,4 +311,30 @@ img{
     transform: rotate(360deg);
  }    
 }
+
+.mercury,
+.venus,
+.earth,
+.mars,
+.jupiter,
+.saturn,
+.uranus,
+.neptune,
+.pluto {
+    pointer-events: none; /* Orbitas não pegam clique */
+}
+
+.mercury::before,
+.venus::before,
+.earth::before,
+.mars::before,
+.jupiter::before,
+.saturn::before,
+.uranus::before,
+.neptune::before,
+.pluto::before {
+    pointer-events: auto; /* A imagem pode ser clicada */
+}
+
+
 
